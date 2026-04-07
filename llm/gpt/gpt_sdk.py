@@ -1,4 +1,5 @@
 import os
+
 from openai import OpenAI
 
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
@@ -10,7 +11,7 @@ USER_PROMPT = "Привет, как дела?"
 response = client.chat.completions.create(
     model=MODEL,
     messages=[
-        {"role": "user",   "content": USER_PROMPT},
+        {"role": "user", "content": USER_PROMPT},
     ],
     temperature=0.7,
     max_tokens=512,
