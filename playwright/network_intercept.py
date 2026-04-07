@@ -1,17 +1,22 @@
 import json
-from playwright.sync_api import sync_playwright, Route, Request
+
+from playwright.sync_api import Request, Route, sync_playwright
 
 URL = "https://news.ycombinator.com"
+
 
 # --- 1. логгируем все запросы и ответы ---
 def on_request(request: Request):
     print(f">> {request.method} {request.url[:80]}")
 
+
 def on_response(response):
     print(f"<< {response.status} {response.url[:80]}")
 
+
 # --- 2. блокируем картинки и шрифты ---
 BLOCK_TYPES = {"image", "font", "media"}
+
 
 def block_resources(route: Route):
     if route.request.resource_type in BLOCK_TYPES:
@@ -19,8 +24,10 @@ def block_resources(route: Route):
     else:
         route.continue_()
 
+
 # --- 3. мокаем API — подменяем ответ ---
 MOCK_URL_PATTERN = "**/api/**"
+
 
 def mock_api(route: Route):
     route.fulfill(
@@ -28,6 +35,7 @@ def mock_api(route: Route):
         content_type="application/json",
         body=json.dumps({"mocked": True, "data": [1, 2, 3]}),
     )
+
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
