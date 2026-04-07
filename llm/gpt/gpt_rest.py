@@ -1,5 +1,6 @@
-import os
 import json
+import os
+
 import requests
 
 API_KEY = os.environ.get("OPENAI_API_KEY")
@@ -13,7 +14,7 @@ proxy = {
 payload = {
     "model": "gpt-4o-mini",
     "messages": [
-        {"role": "user",   "content": "Привет, как дела?"},
+        {"role": "user", "content": "Привет, как дела?"},
     ],
     "temperature": 0.7,
     "max_tokens": 512,
