@@ -1,5 +1,6 @@
-import os
 import json
+import os
+
 import requests
 
 API_KEY = os.environ.get("PERPLEXITY_API_KEY")
