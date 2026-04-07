@@ -1,5 +1,6 @@
-import os
 import json
+import os
+
 import requests
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -28,7 +29,12 @@ headers = {
 }
 
 response = requests.post(
-    URL, headers=headers, json=payload, params={"key": API_KEY}, timeout=60, proxies=proxy
+    URL,
+    headers=headers,
+    json=payload,
+    params={"key": API_KEY},
+    timeout=60,
+    proxies=proxy,
 )
 response.raise_for_status()
 
