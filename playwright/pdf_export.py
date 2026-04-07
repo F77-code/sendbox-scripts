@@ -1,4 +1,5 @@
 import os
+
 from playwright.sync_api import sync_playwright
 
 URL = "https://en.wikipedia.org/wiki/Python_(programming_language)"
@@ -20,7 +21,7 @@ with sync_playwright() as p:
     page.pdf(
         path=f"{OUT_DIR}/page_custom.pdf",
         format="A4",
-        print_background=True,       # рисовать фоны/цвета
+        print_background=True,  # рисовать фоны/цвета
         margin={
             "top": "20mm",
             "bottom": "20mm",
