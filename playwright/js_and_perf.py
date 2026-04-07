@@ -10,9 +10,10 @@ with sync_playwright() as p:
     page = browser.new_page()
 
     # перехватываем console.log / warn / error
-    page.on("console", lambda msg: console_messages.append(
-        {"type": msg.type, "text": msg.text}
-    ))
+    page.on(
+        "console",
+        lambda msg: console_messages.append({"type": msg.type, "text": msg.text}),
+    )
     # JS-ошибки на странице
     page.on("pageerror", lambda err: js_errors.append(str(err)))
 
@@ -48,7 +49,8 @@ with sync_playwright() as p:
     print(f"pyAdd(10, 32) = {sum_result}")
 
     # --- Performance Timing API ---
-    timing = page.evaluate("""() => {
+    timing = page.evaluate(
+        """() => {
         const t = performance.timing;
         return {
             dns:        t.domainLookupEnd - t.domainLookupStart,
@@ -57,13 +59,15 @@ with sync_playwright() as p:
             dom_loaded: t.domContentLoadedEventEnd - t.navigationStart,
             total_load: t.loadEventEnd - t.navigationStart,
         }
-    }""")
+    }"""
+    )
     print("\n=== Performance (ms) ===")
     for k, v in timing.items():
         print(f"  {k:<12} {v}")
 
     # --- Web Vitals через PerformanceObserver ---
-    lcp = page.evaluate("""() => new Promise(resolve => {
+    lcp = page.evaluate(
+        """() => new Promise(resolve => {
         let value = null;
         const obs = new PerformanceObserver(list => {
             const entries = list.getEntries();
@@ -71,7 +75,8 @@ with sync_playwright() as p:
         });
         obs.observe({type: 'largest-contentful-paint', buffered: true});
         setTimeout(() => resolve(value), 500);
-    })""")
+    })"""
+    )
     print(f"\n  LCP (ms):    {lcp}")
 
     # --- cookies ---
