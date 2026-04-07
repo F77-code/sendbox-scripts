@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
     iphone = p.devices["iPhone 15 Pro"]
-    pixel  = p.devices["Pixel 7"]
+    pixel = p.devices["Pixel 7"]
 
     browser = p.chromium.launch(headless=True)
     context = browser.new_context(
@@ -20,10 +20,12 @@ with sync_playwright() as p:
     ua = page.evaluate("navigator.userAgent")
     lang = page.evaluate("navigator.language")
     touch = page.evaluate("navigator.maxTouchPoints")
-    geo = page.evaluate("""() => new Promise(r => navigator.geolocation.getCurrentPosition(
+    geo = page.evaluate(
+        """() => new Promise(r => navigator.geolocation.getCurrentPosition(
         p => r({lat: p.coords.latitude, lon: p.coords.longitude}),
         e => r({error: e.message})
-    ))""")
+    ))"""
+    )
 
     print("=== iPhone 15 Pro ===")
     print(f"Viewport:    {viewport_text}")
@@ -42,12 +44,15 @@ with sync_playwright() as p:
     # эмуляция медленной сети
     page2.route("**/*", lambda route: route.continue_())
     cdp = context2.new_cdp_session(page2)
-    cdp.send("Network.emulateNetworkConditions", {
-        "offline": False,
-        "latency": 400,       # ms
-        "downloadThroughput": 50 * 1024 / 8,   # 50 kbps
-        "uploadThroughput": 20 * 1024 / 8,
-    })
+    cdp.send(
+        "Network.emulateNetworkConditions",
+        {
+            "offline": False,
+            "latency": 400,  # ms
+            "downloadThroughput": 50 * 1024 / 8,  # 50 kbps
+            "uploadThroughput": 20 * 1024 / 8,
+        },
+    )
 
     page2.goto("https://example.com", wait_until="load")
     print("\n=== Pixel 7 (Slow 3G) ===")
